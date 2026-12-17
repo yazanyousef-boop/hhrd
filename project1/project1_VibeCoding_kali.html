@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kali Linux maydour | منصة أدوات كالي لينكس ومولد السكربتات</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        kali: {
+                            bg: '#0a0e17',
+                            card: '#111827',
+                            cardHover: '#172338',
+                            surface: '#0f172a',
+                            border: '#1f2d48',
+                            blue: '#00b4d8',
+                            dragon: '#1f8eff',
+                            cyan: '#00f2fe',
+                            terminal: '#050811',
+                            green: '#00ff88',
+                            red: '#ff3366',
+                            purple: '#9d4edd'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Kali Cyber Styling */
+        body {
+            background-color: #080c14;
+            color: #d8e2f0;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(0, 180, 216, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(31, 142, 255, 0.06) 0%, transparent 45%),
+                linear-gradient(rgba(10, 14, 23, 0.95), rgba(8, 12, 20, 0.98)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 242, 254, 0.015) 3px);
+            background-attachment: fixed;
+        }
+
+        /* Cyber Glows */
+        .neon-border {
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            box-shadow: 0 0 15px rgba(0, 180, 216, 0.15), inset 0 0 10px rgba(0, 180, 216, 0.05);
+        }
+
+        .neon-border-hover:hover {
+            border-color: #00f2fe;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.25), inset 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        .neon-text-blue {
+            text-shadow: 0 0 12px rgba(0, 180, 216, 0.6);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 12px rgba(0, 242, 254, 0.7);
+        }
+
+        .dragon-badge {
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.2) 0%, rgba(31, 142, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 180, 216, 0.4);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090e17;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+            border: 1px solid #00b4d8;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00b4d8;
+        }
+
+        /* Terminal blinking cursor */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Pulse scan animation */
+        @keyframes scanline {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(1000%);
+            }
+        }
+
+        .scanline-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(to bottom, rgba(0, 242, 254, 0), rgba(0, 242, 254, 0.15), rgba(0, 242, 254, 0));
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Matrix / Hacker grid effect */
+        .login-matrix-bg {
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(0, 180, 216, 0.12) 0%, transparent 60%),
+                linear-gradient(rgba(10, 14, 23, 0.94), rgba(8, 12, 20, 0.98));
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-sans selection:bg-kali-blue selection:text-black">
+
+    <!-- ============================================================= -->
+    <!-- KALI AUTHENTICATION / LOGIN OVERLAY (نافذة تسجيل الدخول) -->
+    <!-- ============================================================= -->
+    <div id="authScreen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-kali-bg login-matrix-bg">
+        <div
+            class="relative w-full max-w-md bg-kali-card/95 backdrop-blur-xl border border-kali-border rounded-2xl p-6 sm:p-8 shadow-2xl neon-border overflow-hidden">
+            <div class="scanline-effect"></div>
+
+            <!-- Terminal Top Dots -->
+            <div class="flex items-center justify-between border-b border-kali-border pb-4 mb-6">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                    <span class="ml-2 font-mono text-[11px] text-gray-400" dir="ltr">root@kali-auth:~</span>
+                </div>
+                <span
+                    class="px-2 py-0.5 rounded bg-kali-blue/20 text-kali-cyan font-mono text-[10px] border border-kali-blue/30 font-bold">SECURE
+                    ACCESS</span>
+            </div>
+
+            <!-- Header & Dragon Logo -->
+            <div class="text-center mb-6">
+                <div
+                    class="inline-flex w-16 h-16 rounded-2xl bg-gradient-to-br from-kali-dragon to-kali-blue p-0.5 shadow-lg shadow-kali-dragon/40 mb-3">
+                    <div class="w-full h-full bg-kali-bg rounded-[14px] flex items-center justify-center">
+                        <i class="fa-solid fa-dragon text-3xl text-kali-cyan animate-pulse"></i>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-black text-white tracking-wide">تسجيل الدخول للنظام</h1>
+                <p class="text-xs font-mono text-gray-400 mt-1">يجب تسجيل الدخول للوصول إلى أدوات ومولد كالي لينكس</p>
+            </div>
+
+            <!-- Alert Box (Hidden by default) -->
+            <div id="authAlert" class="hidden mb-4 p-3 rounded-xl text-xs font-mono border flex items-center gap-2">
+                <i id="authAlertIcon" class="fa-solid fa-circle-exclamation"></i>
+                <span id="authAlertMsg">بيانات الدخول غير صحيحة</span>
+            </div>
+
+            <!-- Auth Form -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-mono text-gray-300 mb-1.5 flex items-center justify-between">
+                        <span><i class="fa-solid fa-user-shield text-kali-cyan mr-1 ml-1"></i> اسم المستخدم
+                            (Username):</span>
+                        <span class="text-gray-500 text-[10px] font-mono">افتراضي: kali</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="loginUsername" required autocomplete="username"
+                            placeholder="kali أو اسمك"
+                            class="w-full bg-kali-surface border border-kali-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-kali-cyan focus:outline-none font-mono transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-gray-300 mb-1.5 flex items-center justify-between">
+                        <span><i class="fa-solid fa-lock text-kali-cyan mr-1 ml-1"></i> كلمة المرور (Password):</span>
+                        <span class="text-gray-500 text-[10px] font-mono">افتراضي: kali</span>
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required autocomplete="current-password"
+                            placeholder="••••••••"
+                            class="w-full bg-kali-surface border border-kali-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-kali-cyan focus:outline-none font-mono transition">
+                        <button type="button" onclick="togglePasswordVisibility()"
+                            class="absolute left-3 top-3 text-gray-400 hover:text-white transition">
+                            <i id="togglePwdIcon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Info -->
+                <div class="flex items-center justify-between text-xs font-mono text-gray-400 pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="rememberMe" checked
+                            class="w-4 h-4 rounded text-kali-blue bg-kali-surface border-kali-border focus:ring-0">
+                        <span>تذكر الجلسة (Keep Active)</span>
+                    </label>
+                    <button type="button" onclick="fillDemoCredentials()"
+                        class="text-kali-cyan hover:underline text-[11px]">
+                        ملء الحساب الافتراضي
+                    </button>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="loginSubmitBtn"
+                    class="w-full py-3 bg-gradient-to-r from-kali-dragon to-kali-blue text-black font-bold rounded-xl shadow-lg shadow-kali-dragon/30 hover:opacity-95 transition flex items-center justify-center gap-2 font-mono text-sm mt-2">
+                    <i class="fa-solid fa-right-to-bracket text-base"></i>
+                    <span>دخول المنصة (Authenticate)</span>
+                </button>
+            </form>
+
+            <!-- Quick Hint Footer -->
+            <div class="mt-6 pt-4 border-t border-kali-border/70 text-center font-mono text-[11px] text-gray-500">
+                <span>🔐 بيانات الدخول التجريبية الرسمية لـ Kali Linux:</span>
+                <div class="mt-1 flex items-center justify-center gap-2 font-bold text-gray-400" dir="ltr">
+                    <code>User: <span class="text-kali-cyan">kali</span></code> |
+                    <code>Pass: <span class="text-kali-cyan">kali</span></code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Kali Navigation Bar -->
+    <header class="border-b border-kali-border bg-kali-bg/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- Brand / Logo -->
+            <div class="flex items-center gap-4">
+                <div
+                    class="relative w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-kali-dragon to-kali-blue p-0.5 shadow-lg shadow-kali-dragon/30">
+                    <div class="w-full h-full bg-kali-bg rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-dragon text-2xl text-kali-cyan animate-pulse"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl font-black tracking-wider text-white">KALI <span
+                                class="text-kali-cyan neon-text-cyan">TOOLFORGE</span></span>
+                        <span
+                            class="text-xs px-2 py-0.5 rounded-full bg-kali-blue/20 text-kali-blue font-mono border border-kali-blue/30 font-bold">v3.5
+                            PRO</span>
+                    </div>
+                    <p class="text-xs text-gray-400 font-mono">منصة صناعة واستعراض أدوات كالي لينكس الرسمية</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav
+                class="hidden md:flex items-center gap-2 bg-kali-surface/70 p-1.5 rounded-xl border border-kali-border">
+                <button onclick="switchTab('creator')" id="tab-creator"
+                    class="nav-tab active px-5 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 transition-all bg-kali-blue text-black shadow-md shadow-kali-blue/30">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>صانع الأدوات (Tool Creator)</span>
+                </button>
+                <button onclick="switchTab('catalog')" id="tab-catalog"
+                    class="nav-tab px-5 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 hover:text-white hover:bg-kali-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>مكتبة أدوات كالي (Kali Suite)</span>
+                </button>
+                <button onclick="switchTab('terminal')" id="tab-terminal"
+                    class="nav-tab px-5 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 hover:text-white hover:bg-kali-card">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>الطرفية الحية (Kali Terminal)</span>
+                </button>
+                <button onclick="switchTab('cmd-builder')" id="tab-cmd-builder"
+                    class="nav-tab px-5 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 hover:text-white hover:bg-kali-card">
+                    <i class="fa-solid fa-code"></i>
+                    <span>مولد الأوامر السريعة</span>
+                </button>
+            </nav>
+
+            <!-- Quick Action / Status -->
+            <div class="flex items-center gap-3">
+                <div
+                    class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-kali-surface border border-kali-border text-xs font-mono text-gray-300">
+                    <span class="w-2.5 h-2.5 rounded-full bg-kali-green animate-ping"></span>
+                    <span>OS: Kali Linux 2026.x</span>
+                </div>
+
+                <!-- Active User Badge -->
+                <div
+                    class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-kali-surface border border-kali-border text-xs font-mono text-gray-200">
+                    <i class="fa-solid fa-user-circle text-kali-cyan"></i>
+                    <span id="navUsername">kali</span>
+                </div>
+
+                <button onclick="toggleLang()"
+                    class="px-3 py-1.5 rounded-lg bg-kali-card border border-kali-border text-xs font-mono text-kali-cyan hover:border-kali-cyan transition">
+                    <i class="fa-solid fa-globe mr-1"></i> <span id="langLabel">English</span>
+                </button>
+
+                <!-- Logout Button -->
+                <button onclick="handleLogout()" title="تسجيل الخروج"
+                    class="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-mono text-red-400 hover:text-red-300 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span class="hidden sm:inline">خروج</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav bar -->
+        <div class="md:hidden flex overflow-x-auto gap-2 px-4 py-2 border-t border-kali-border bg-kali-bg">
+            <button onclick="switchTab('creator')"
+                class="px-3 py-1.5 text-xs rounded-lg bg-kali-blue text-black font-bold whitespace-nowrap">صانع
+                الأدوات</button>
+            <button onclick="switchTab('catalog')"
+                class="px-3 py-1.5 text-xs rounded-lg bg-kali-card text-gray-200 border border-kali-border whitespace-nowrap">مكتبة
+                الأدوات</button>
+            <button onclick="switchTab('terminal')"
+                class="px-3 py-1.5 text-xs rounded-lg bg-kali-card text-gray-200 border border-kali-border whitespace-nowrap">الطرفية</button>
+            <button onclick="switchTab('cmd-builder')"
+                class="px-3 py-1.5 text-xs rounded-lg bg-kali-card text-gray-200 border border-kali-border whitespace-nowrap">مولد
+                الأوامر</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ============================================================= -->
+        <!-- TAB 1: TOOL CREATOR (صانع أدوات كالي لينكس التفاعلي) -->
+        <!-- ============================================================= -->
+        <section id="section-creator" class="space-y-8">
+            <!-- Hero Banner -->
+            <div
+                class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-kali-card via-kali-surface to-kali-bg p-8 neon-border">
+                <div class="scanline-effect"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full dragon-badge text-kali-cyan text-xs font-mono mb-3">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>محرك برمجة وتوليد أدوات فحص الحماية لأنظمة كالي لينكس</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                            اصنع أداتك المخصصة لـ <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-kali-cyan to-kali-dragon">Kali
+                                Linux</span> بدقة واحترافية
+                        </h1>
+                        <p class="mt-3 text-gray-300 text-sm sm:text-base leading-relaxed">
+                            اختر نوع الأداة، حدد المعلمات والميزات البرمجية (مثل الخيوط المتعددة، مخرجات JSON، واجهات
+                            الأوامر الملونة)، وسيتم توليد كود نظيف وقابل للتشغيل الفوري بصيغة
+                            <span class="text-kali-green font-mono">Python (.py)</span> أو <span
+                                class="text-kali-cyan font-mono">Bash (.sh)</span>.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <div
+                            class="bg-kali-bg/80 border border-kali-border px-4 py-3 rounded-xl text-center min-w-[110px]">
+                            <div class="text-2xl font-black text-kali-cyan font-mono" id="stat-tools-count">10+</div>
+                            <div class="text-xs text-gray-400">قوالب أدوات جاهزة</div>
+                        </div>
+                        <div
+                            class="bg-kali-bg/80 border border-kali-border px-4 py-3 rounded-xl text-center min-w-[110px]">
+                            <div class="text-2xl font-black text-kali-green font-mono">100%</div>
+                            <div class="text-xs text-gray-400">متوافق مع كالي</div>
+                        </div>
+                        <div
+                            class="bg-kali-bg/80 border border-kali-border px-4 py-3 rounded-xl text-center min-w-[110px]">
+                            <div class="text-2xl font-black text-kali-dragon font-mono">Ready</div>
+                            <div class="text-xs text-gray-400">تنزيل مباشر</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool Builder Workspace (2 columns: Controls & Live Output) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                <!-- Controls Column (Left) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-kali-card rounded-2xl p-6 border border-kali-border shadow-xl space-y-5">
+                        <h2
+                            class="text-lg font-bold text-white flex items-center gap-2 border-b border-kali-border pb-3">
+                            <i class="fa-solid fa-sliders text-kali-cyan"></i>
+                            <span>إعدادات وهيكلية الأداة</span>
+                        </h2>
+
+                        <!-- Tool Template Selection -->
+                        <div>
+                            <label class="block text-xs font-mono font-bold text-gray-300 mb-2">نوع الأداة المراد
+                                بناؤها:</label>
+                            <select id="toolTemplate" onchange="updateToolForm()"
+                                class="w-full bg-kali-surface border border-kali-border rounded-xl px-4 py-3 text-sm text-white focus:border-kali-cyan focus:outline-none transition">
+                                <option value="port_scanner">🔍 فاحص منافذ وخوادم الشبكة (Network Port Scanner & Banner
+                                    Grabber)</option>
+                                <option value="header_auditor">🛡️ مدقق ترويسات الأمان للمواقع (HTTP Security Headers
+                                    Inspector)</option>
+                                <option value="subdomain_finder">🌐 مكتشف النطاقات الفرعية وسجلات DNS (DNS & Subdomain
+                                    Recon)</option>
+                                <option value="ping_sweeper">📡 فاحص الأجهزة النشطة بالشبكة (Multi-threaded Host
+                                    Sweeper)</option>
+                                <option value="hash_verifier">🔐 مولد ومدقق الهاشات والنزاهة (Hash Integrity Calculator)
+                                </option>
+                                <option value="system_hardening">⚙️ أداة مراجعة وتحصين نظام كالي (Kali System Hardening
+                                    Audit)</option>
+                                <option value="cli_framework">⚡ هيكل أداة كالي سطرية متكاملة (Full Kali CLI Tool
+                                    Boilerplate)</option>
+                            </select>
+                        </div>
+
+                        <!-- Language -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-mono font-bold text-gray-300 mb-2">لغة البرمجة:</label>
+                                <select id="toolLang" onchange="generateCustomTool()"
+                                    class="w-full bg-kali-surface border border-kali-border rounded-xl px-3 py-2.5 text-sm text-white focus:border-kali-cyan focus:outline-none font-mono">
+                                    <option value="python">Python 3 (.py)</option>
+                                    <option value="bash">Bash Script (.sh)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono font-bold text-gray-300 mb-2">اسم الأداة (Tool
+                                    Name):</label>
+                                <input type="text" id="toolName" value="kali-recon" oninput="generateCustomTool()"
+                                    class="w-full bg-kali-surface border border-kali-border rounded-xl px-3 py-2.5 text-sm text-white focus:border-kali-cyan focus:outline-none font-mono">
+                            </div>
+                        </div>
+
+                        <!-- Author & Target Config -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-mono font-bold text-gray-300 mb-2">اسم المطور /
+                                    الفريق:</label>
+                                <input type="text" id="toolAuthor" value="KaliUser" oninput="generateCustomTool()"
+                                    class="w-full bg-kali-surface border border-kali-border rounded-xl px-3 py-2.5 text-sm text-white focus:border-kali-cyan focus:outline-none font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono font-bold text-gray-300 mb-2">الهدف الافتراضي
+                                    (Target):</label>
+                                <input type="text" id="toolTarget" value="127.0.0.1" oninput="generateCustomTool()"
+                                    class="w-full bg-kali-surface border border-kali-border rounded-xl px-3 py-2.5 text-sm text-white focus:border-kali-cyan focus:outline-none font-mono">
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Options Checklist -->
+                        <div class="space-y-3 pt-2">
+                            <span class="block text-xs font-mono font-bold text-gray-300">ميزات وخيارات إضافية:</span>
+
+                            <label
+                                class="flex items-center gap-3 p-3 bg-kali-surface/60 rounded-xl border border-kali-border/70 cursor-pointer hover:border-kali-cyan/50 transition">
+                                <input type="checkbox" id="optBanner" checked onchange="generateCustomTool()"
+                                    class="w-4 h-4 rounded text-kali-cyan focus:ring-0 bg-kali-bg border-kali-border">
+                                <div class="text-xs">
+                                    <span class="font-bold text-white block">شعار كالي الترحيبي (Kali ASCII
+                                        Banner)</span>
+                                    <span class="text-gray-400">إضافة لوجو ورسائل ملونة داخل سطر الأوامر</span>
+                                </div>
+                            </label>
+
+                            <label
+                                class="flex items-center gap-3 p-3 bg-kali-surface/60 rounded-xl border border-kali-border/70 cursor-pointer hover:border-kali-cyan/50 transition">
+                                <input type="checkbox" id="optThreads" checked onchange="generateCustomTool()"
+                                    class="w-4 h-4 rounded text-kali-cyan focus:ring-0 bg-kali-bg border-kali-border">
+                                <div class="text-xs">
+                                    <span class="font-bold text-white block">تسريع الأداء (Multithreading /
+                                        Concurrency)</span>
+                                    <span class="text-gray-400">استخدام مهام متوازية لفحص فائق السرعة</span>
+                                </div>
+                            </label>
+
+                            <label
+                                class="flex items-center gap-3 p-3 bg-kali-surface/60 rounded-xl border border-kali-border/70 cursor-pointer hover:border-kali-cyan/50 transition">
+                                <input type="checkbox" id="optExport" checked onchange="generateCustomTool()"
+                                    class="w-4 h-4 rounded text-kali-cyan focus:ring-0 bg-kali-bg border-kali-border">
+                                <div class="text-xs">
+                                    <span class="font-bold text-white block">تصدير التقارير (JSON / TXT Export)</span>
+                                    <span class="text-gray-400">حفظ نتائج الفحص تلقائياً في ملف منظم</span>
+                                </div>
+                            </label>
+
+                            <label
+                                class="flex items-center gap-3 p-3 bg-kali-surface/60 rounded-xl border border-kali-border/70 cursor-pointer hover:border-kali-cyan/50 transition">
+                                <input type="checkbox" id="optColors" checked onchange="generateCustomTool()"
+                                    class="w-4 h-4 rounded text-kali-cyan focus:ring-0 bg-kali-bg border-kali-border">
+                                <div class="text-xs">
+                                    <span class="font-bold text-white block">مخرجات ملونة (ANSI Terminal Colors)</span>
+                                    <span class="text-gray-400">تلوين الأخطاء بالأحمر والنتائج بالأخضر والتحذير
+                                        بالأصفر</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button onclick="generateCustomTool()"
+                            class="w-full py-3.5 bg-gradient-to-r from-kali-dragon to-kali-blue text-black font-bold rounded-xl shadow-lg shadow-kali-dragon/30 hover:opacity-95 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-gears text-lg"></i>
+                            <span>تحديث وإعادة بناء الكود (Build Script)</span>
+                        </button>
+                    </div>
+
+                    <!-- Kali Quick Execution Guide Card -->
+                    <div class="bg-kali-surface border border-kali-border rounded-2xl p-5 space-y-3 font-mono text-xs">
+                        <div class="flex items-center gap-2 text-kali-cyan font-bold">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>طريقة تشغيل الأداة في Kali Linux:</span>
+                        </div>
+                        <ol class="space-y-2 text-gray-300 list-decimal list-inside" dir="ltr">
+                            <li class="p-2 bg-kali-terminal rounded border border-kali-border/50">
+                                <code>chmod +x <span class="text-kali-cyan filename-preview">tool.py</span></code>
+                            </li>
+                            <li class="p-2 bg-kali-terminal rounded border border-kali-border/50">
+                                <code
+                                    id="cmd-run-preview">python3 <span class="text-kali-cyan filename-preview">tool.py</span> -t 127.0.0.1</code>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Live Generated Code & Preview Column (Right) -->
+                <div class="lg:col-span-7 flex flex-col space-y-4">
+                    <div
+                        class="flex-1 bg-kali-terminal rounded-2xl border border-kali-border shadow-2xl overflow-hidden flex flex-col">
+
+                        <!-- Code Window Header (Kali Terminal Look) -->
+                        <div
+                            class="bg-[#0e1420] border-b border-kali-border px-4 py-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                                <span class="ml-2 text-xs font-mono text-gray-400 flex items-center gap-1.5" dir="ltr">
+                                    <i class="fa-brands fa-linux text-kali-cyan"></i>
+                                    <span id="preview-filename">kali-recon.py</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="copyGeneratedCode()"
+                                    class="px-3 py-1.5 rounded-lg bg-kali-card hover:bg-kali-cardHover border border-kali-border text-xs text-gray-200 hover:text-white flex items-center gap-1.5 transition">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span id="copyBtnText">نسخ الكود</span>
+                                </button>
+                                <button onclick="downloadGeneratedScript()"
+                                    class="px-3.5 py-1.5 rounded-lg bg-kali-blue hover:bg-kali-cyan text-black font-bold text-xs flex items-center gap-1.5 transition shadow-sm shadow-kali-blue/50">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>تحميل السكربت</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Code Area -->
+                        <div class="relative flex-1 p-4 overflow-x-auto text-xs font-mono leading-relaxed bg-[#060910]">
+                            <pre><code id="generatedCodeArea" class="text-gray-200" dir="ltr"># جارٍ تجهيز صانع الأدوات...</code></pre>
+                        </div>
+
+                        <!-- Code Stats / Footer -->
+                        <div
+                            class="bg-[#0e1420] border-t border-kali-border px-4 py-2 flex items-center justify-between text-[11px] font-mono text-gray-400">
+                            <div class="flex items-center gap-3">
+                                <span>الأسطر: <strong id="codeLineCount" class="text-kali-cyan">0</strong></span>
+                                <span>الحجم: <strong id="codeSize" class="text-kali-green">0 KB</strong></span>
+                                <span>الترميز: <strong>UTF-8 (UNIX)</strong></span>
+                            </div>
+                            <div class="flex items-center gap-1 text-kali-cyan">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>خالٍ من الأخطاء وجاهز للعمل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 2: KALI LINUX SUITE CATALOG (مكتبة جميع أدوات كالي لينكس) -->
+        <!-- ============================================================= -->
+        <section id="section-catalog" class="space-y-6 hidden">
+            <!-- Header & Search -->
+            <div
+                class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-kali-card p-6 rounded-2xl border border-kali-border">
+                <div>
+                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-database text-kali-cyan"></i>
+                        <span>موسوعة أدوات Kali Linux الرسمية</span>
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-1">تصفح تصنيفات أدوات كالي الرسمية الاثني عشر مع صيغ الأوامر
+                        والشرح</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative min-w-[280px]">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-3.5 text-gray-400 text-sm"></i>
+                    <input type="text" id="toolSearchInput" oninput="filterToolsCatalog()"
+                        placeholder="ابحث عن أداة (Nmap, Burp, Wireshark...)"
+                        class="w-full bg-kali-surface border border-kali-border rounded-xl pr-10 pl-4 py-2.5 text-sm text-white focus:border-kali-cyan focus:outline-none font-mono">
+                </div>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-none" id="categoryFilterContainer">
+                <!-- Dynamically populated or static pills -->
+            </div>
+
+            <!-- Tools Cards Grid -->
+            <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tool cards rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 3: KALI INTERACTIVE TERMINAL (محاكي طرفية كالي لينكس) -->
+        <!-- ============================================================= -->
+        <section id="section-terminal" class="space-y-6 hidden">
+            <div class="bg-kali-terminal rounded-2xl border border-kali-border shadow-2xl overflow-hidden">
+                <!-- Terminal Title Bar -->
+                <div class="bg-[#111927] border-b border-kali-border px-4 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-3 font-mono text-xs text-gray-300" dir="ltr">kali@kali: ~ (zsh)</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-mono text-gray-400">
+                        <button onclick="clearTerminal()" class="hover:text-white transition"><i
+                                class="fa-solid fa-broom mr-1"></i> مسح (clear)</button>
+                        <span>UTF-8</span>
+                    </div>
+                </div>
+
+                <!-- Terminal Body -->
+                <div id="terminalScreen"
+                    class="p-5 font-mono text-xs sm:text-sm text-gray-200 h-[500px] overflow-y-auto space-y-3"
+                    dir="ltr">
+                    <div class="text-kali-cyan leading-tight select-none">
+                        <pre class="font-mono text-[10px] sm:text-xs">
+  ..............                                     ......
+  ..            ......                         ......      ..
+  ..                  .....               .....            ..
+  ..                      .....       .....                ..
+  ..   ██   ██  █████  ██      ██     ███████  ███████     ..
+  ..   ██  ██  ██   ██ ██      ██     ██    ██ ██          ..
+  ..   █████   ███████ ██      ██     ██    ██ ███████     ..
+  ..   ██  ██  ██   ██ ██      ██     ██    ██      ██     ..
+  ..   ██   ██ ██   ██ ███████ ██     ███████  ███████     ..
+  ..                                                       ..
+</pre>
+                    </div>
+                    <p class="text-gray-300">Welcome to Kali Linux ToolForge Terminal Engine [v3.5].</p>
+                    <p class="text-gray-400">Type <span class="text-kali-green font-bold">help</span> to list available
+                        commands, or try <span class="text-kali-cyan font-bold">tools</span>, <span
+                            class="text-kali-cyan font-bold">nmap</span>, <span
+                            class="text-kali-cyan font-bold">neofetch</span>, <span
+                            class="text-kali-cyan font-bold">creator</span>.</p>
+                    <div id="terminalHistory" class="space-y-2"></div>
+
+                    <!-- Input line -->
+                    <div class="flex items-center gap-2 pt-2">
+                        <span class="text-kali-dragon font-bold">┌──(kali㉿kali)-[~]</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-kali-dragon font-bold">└─$</span>
+                        <input type="text" id="terminalInput" autofocus onkeydown="handleTerminalCommand(event)"
+                            class="flex-1 bg-transparent border-none text-white focus:outline-none font-mono text-xs sm:text-sm caret-kali-cyan"
+                            autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 4: QUICK COMMAND GENERATOR (مولد أوامر كالي الجاهزة) -->
+        <!-- ============================================================= -->
+        <section id="section-cmd-builder" class="space-y-6 hidden">
+            <div class="bg-kali-card rounded-2xl border border-kali-border p-6 shadow-xl">
+                <div class="max-w-2xl mb-6">
+                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-kali-cyan"></i>
+                        <span>مولد أوامر كالي لينكس الفورية (Live Command Builder)</span>
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-1">اختر الأداة الشهيرة وضع الهدف والخيارات لتحصل فوراً على الأمر
+                        الدقيق مع شرح كل علم (Flag)</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <button onclick="selectQuickTool('nmap')"
+                        class="quick-tool-btn p-4 rounded-xl border border-kali-blue bg-kali-surface text-right transition">
+                        <div class="text-kali-cyan font-mono font-bold text-base">Nmap</div>
+                        <div class="text-xs text-gray-400 mt-1">فحص الشبكات والمنافذ والخدمات</div>
+                    </button>
+                    <button onclick="selectQuickTool('nikto')"
+                        class="quick-tool-btn p-4 rounded-xl border border-kali-border bg-kali-surface text-right hover:border-kali-cyan/50 transition">
+                        <div class="text-kali-cyan font-mono font-bold text-base">Nikto</div>
+                        <div class="text-xs text-gray-400 mt-1">فحص ثغرات وتكوينات خوادم الويب</div>
+                    </button>
+                    <button onclick="selectQuickTool('hydra')"
+                        class="quick-tool-btn p-4 rounded-xl border border-kali-border bg-kali-surface text-right hover:border-kali-cyan/50 transition">
+                        <div class="text-kali-cyan font-mono font-bold text-base">Gobuster / Dirb</div>
+                        <div class="text-xs text-gray-400 mt-1">استكشاف المجلدات والمسارات المخفية</div>
+                    </button>
+                </div>
+
+                <!-- Dynamic Command Config Area -->
+                <div id="quickToolConfigArea"
+                    class="bg-kali-surface p-6 rounded-xl border border-kali-border space-y-4">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Result Box -->
+                <div class="mt-6 p-4 bg-kali-terminal rounded-xl border border-kali-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                    dir="ltr">
+                    <div class="flex items-center gap-3 w-full overflow-x-auto">
+                        <span class="text-kali-green font-bold select-none">$</span>
+                        <code id="quickGeneratedCmd"
+                            class="text-sm font-mono text-kali-cyan font-bold whitespace-nowrap">nmap -sS -sV -O -T4 192.168.1.1</code>
+                    </div>
+                    <button onclick="copyQuickCommand()"
+                        class="px-4 py-2 bg-kali-blue hover:bg-kali-cyan text-black font-bold text-xs rounded-lg transition flex items-center gap-2 whitespace-nowrap shadow-md">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="quickCopyText">نسخ الأمر</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for Detailed Tool Info -->
+    <div id="toolDetailModal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div
+            class="bg-kali-card border border-kali-blue rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeToolModal()" class="absolute top-4 left-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-kali-border bg-kali-bg py-6 mt-12 text-center text-xs font-mono text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-dragon text-kali-cyan"></i>
+                <span>مصممة بألوان وهوية Kali Linux الرسمية (الأزرق النيون، الأسود والرمادي الفحمي)</span>
+            </div>
+            <div>
+                <span>نظام التوليد يدعم Bash Scripting & Python 3.x للأمن السيبراني الأخلاقي</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Application Logic -->
+    <script>
+        // =========================================================================
+        // DATA: Official Kali Linux Categorized Tools Database
+        // =========================================================================
+        const kaliCategories = [
+            { id: "all", name: "الكل (All)", nameEn: "All Tools" },
+            { id: "recon", name: "جمع المعلومات (Info Gathering)", nameEn: "Information Gathering" },
+            { id: "vuln", name: "تحليل الثغرات (Vulnerability)", nameEn: "Vulnerability Analysis" },
+            { id: "web", name: "تطبيقات الويب (Web Applications)", nameEn: "Web Applications" },
+            { id: "pass", name: "كلمات المرور (Password Attacks)", nameEn: "Password Attacks" },
+            { id: "wifi", name: "الشبكات اللاسلكية (Wireless)", nameEn: "Wireless Attacks" },
+            { id: "sniff", name: "التنصت والمحاكاة (Sniffing)", nameEn: "Sniffing & Spoofing" },
+            { id: "forensic", name: "التحقيق الجنائي (Forensics)", nameEn: "Forensics" }
+        ];
+
+        const kaliTools = [
+            {
+                id: "nmap",
+                name: "Nmap",
+                category: "recon",
+                badge: "شبكات وفحص",
+                desc: "أشهر أداة استكشاف شبكات وفحص المنافذ واكتشاف الخدمات وأنظمة التشغيل بدقة عالية.",
+                descEn: "Network exploration tool and security / port scanner.",
+                install: "sudo apt install nmap -y",
+                commandExample: "nmap -sS -sV -A -T4 192.168.1.1",
+                flags: [
+                    { flag: "-sS", mean: "SYN Stealth Scan (فحص خفي سريع)" },
+                    { flag: "-sV", mean: "Version Detection (تحديد إصدارات الخدمات)" },
+                    { flag: "-O", mean: "OS Detection (اكتشاف نظام التشغيل)" },
+                    { flag: "-p-", mean: "Scan all 65535 ports (فحص كل المنافذ)" }
+                ]
+            },
+            {
+                id: "wireshark",
+                name: "Wireshark & Tshark",
+                category: "sniff",
+                badge: "تحليل حزم",
+                desc: "محلل بروتوكولات الشبكة الرائد عالمياً لالتقاط حزم البيانات وفحص حركة المرور بالتفصيل.",
+                descEn: "World's foremost network protocol analyzer for traffic inspection.",
+                install: "sudo apt install wireshark tshark -y",
+                commandExample: "tshark -i eth0 -f 'tcp port 80'",
+                flags: [
+                    { flag: "-i", mean: "تحديد كرت الشبكة المراد التقاط الحزم منه" },
+                    { flag: "-f", mean: "فلتر حركة البيانات (Capture filter)" },
+                    { flag: "-w", mean: "حفظ الحزم الملتقطة إلى ملف pcap" }
+                ]
+            },
+            {
+                id: "burpsuite",
+                name: "Burp Suite",
+                category: "web",
+                badge: "فحص الويب",
+                desc: "منصة متقدمة لاختبار أمان تطبيقات الويب ومراقبة وتعديل طلبات HTTP/HTTPS بين المتصفح والخادم.",
+                descEn: "Integrated platform for performing security testing of web applications.",
+                install: "sudo apt install burpsuite -y",
+                commandExample: "burpsuite &",
+                flags: [
+                    { flag: "Proxy", mean: "اعتراض وتعديل طلبات الويب الفورية" },
+                    { flag: "Repeater", mean: "إعادة إرسال وتجربة الطلبات يدوياً" },
+                    { flag: "Intruder", mean: "أتمتة الفحص المخصص وحقن المدخلات" }
+                ]
+            },
+            {
+                id: "nikto",
+                name: "Nikto",
+                category: "vuln",
+                badge: "فاحص خوادم الويب",
+                desc: "ماسح أمني مفتوح المصدر يقوم بفحص شامل لخوادم الويب بحثاً عن أكثر من 6700 ملف خطير وتكوينات غير آمنة.",
+                descEn: "Open source web server scanner for dangerous files and outdated software.",
+                install: "sudo apt install nikto -y",
+                commandExample: "nikto -h http://example.com -C all",
+                flags: [
+                    { flag: "-h", mean: "تحديد عنوان الموقع أو الخادم الهدف" },
+                    { flag: "-p", mean: "تحديد المنفذ (مثل 80 أو 443 أو 8080)" },
+                    { flag: "-ssl", mean: "إجبار الفحص على بروتوكول HTTPS" }
+                ]
+            },
+            {
+                id: "gobuster",
+                name: "Gobuster",
+                category: "web",
+                badge: "كشف المسارات",
+                desc: "أداة سريعة جداً مكتوبة بلغة Go لتخمين واكتشاف المجلدات والملفات المخفية والنطاقات الفرعية.",
+                descEn: "Directory/file & DNS busting tool written in Go.",
+                install: "sudo apt install gobuster -y",
+                commandExample: "gobuster dir -u http://target.local -w /usr/share/wordlists/dirb/common.txt",
+                flags: [
+                    { flag: "dir", mean: "وضع اكتشاف المسارات والمجلدات" },
+                    { flag: "-u", mean: "رابط الهدف الأساسي URL" },
+                    { flag: "-w", mean: "مسار قائمة الكلمات Wordlist" }
+                ]
+            },
+            {
+                id: "john",
+                name: "John the Ripper",
+                category: "pass",
+                badge: "تحليل كلمات المرور",
+                desc: "أداة سريعة ومرنة لتدقيق أمان كلمات المرور واسترجاعها عبر اختبار متانة الهاشات.",
+                descEn: "Fast password cracker designed to detect weak Unix passwords.",
+                install: "sudo apt install john -y",
+                commandExample: "john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt",
+                flags: [
+                    { flag: "--wordlist", mean: "تحديد مسار القاموس المعجمي" },
+                    { flag: "--format", mean: "تحديد نوع الهاش (md5, sha256, ntlm...)" },
+                    { flag: "--show", mean: "عرض الهاشات التي تم كشفها بنجاح" }
+                ]
+            },
+            {
+                id: "aircrack",
+                name: "Aircrack-ng Suite",
+                category: "wifi",
+                badge: "أمان الوايفاي",
+                desc: "حزمة أدوات كاملة لتقييم أمان شبكات Wi-Fi ومراقبة الحزم واختبار مقاومة التشفير (WEP/WPA/WPA2).",
+                descEn: "Complete suite of tools to assess WiFi network security.",
+                install: "sudo apt install aircrack-ng -y",
+                commandExample: "airmon-ng start wlan0 && airodump-ng wlan0mon",
+                flags: [
+                    { flag: "airmon-ng", mean: "تفعيل وضع المراقبة (Monitor Mode)" },
+                    { flag: "airodump-ng", mean: "مسح والتقاط حزم الإشارات اللاسلكية" },
+                    { flag: "aircrack-ng", mean: "تحليل وفحص ملفات المصافحة (Handshakes)" }
+                ]
+            },
+            {
+                id: "autopsy",
+                name: "Autopsy & Sleuth Kit",
+                category: "forensic",
+                badge: "أدلة جنائية رقمية",
+                desc: "منصة رسومية للتحقيق الجنائي الرقمي واستخراج الأدلة وتحليل صور الأقراص الصلبة والهواتف.",
+                descEn: "Digital forensics platform and graphical interface to The Sleuth Kit.",
+                install: "sudo apt install autopsy -y",
+                commandExample: "autopsy",
+                flags: [
+                    { flag: "Disk Image", mean: "تحليل نسخ الأقراص الخام RAW/E01" },
+                    { flag: "Timeline", mean: "تتبع الخط الزمني لنشاط الملفات" },
+                    { flag: "Artifacts", mean: "استخراج محفوظات الويب والبريد المحذوف" }
+                ]
+            },
+            {
+                id: "whois",
+                name: "Whois & Dig",
+                category: "recon",
+                badge: "استعلام نطاقات",
+                desc: "أدوات بروتوكول البحث في سجلات ملكية النطاقات وقواعد بيانات خوادم DNS العامة.",
+                descEn: "Domain registry lookup and DNS querying utilities.",
+                install: "sudo apt install whois dnsutils -y",
+                commandExample: "whois example.com && dig any example.com +short",
+                flags: [
+                    { flag: "+short", mean: "عرض النتيجة باختصار ونقاء" },
+                    { flag: "any", mean: "طلب جميع أنواع سجلات DNS (A, MX, TXT, NS)" }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // CODE GENERATOR LOGIC: Script Templates in Python & Bash
+        // =========================================================================
+        function generateCustomTool() {
+            const template = document.getElementById('toolTemplate').value;
+            const lang = document.getElementById('toolLang').value;
+            const toolName = document.getElementById('toolName').value.trim() || 'kali-recon';
+            const author = document.getElementById('toolAuthor').value.trim() || 'KaliUser';
+            const target = document.getElementById('toolTarget').value.trim() || '127.0.0.1';
+
+            const hasBanner = document.getElementById('optBanner').checked;
+            const hasThreads = document.getElementById('optThreads').checked;
+            const hasExport = document.getElementById('optExport').checked;
+            const hasColors = document.getElementById('optColors').checked;
+
+            const filename = `${toolName}.${lang === 'python' ? 'py' : 'sh'}`;
+            document.getElementById('preview-filename').innerText = filename;
+            document.querySelectorAll('.filename-preview').forEach(el => el.innerText = filename);
+            document.getElementById('cmd-run-preview').innerHTML = lang === 'python'
+                ? `python3 <span class="text-kali-cyan">${filename}</span> -t ${target}`
+                : `bash <span class="text-kali-cyan">${filename}</span> -t ${target}`;
+
+            let code = "";
+
+            if (lang === 'python') {
+                code = generatePythonScript(template, toolName, author, target, hasBanner, hasThreads, hasExport, hasColors);
+            } else {
+                code = generateBashScript(template, toolName, author, target, hasBanner, hasThreads, hasExport, hasColors);
+            }
+
+            document.getElementById('generatedCodeArea').innerText = code;
+
+            // Stats
+            const lines = code.split('\n').length;
+            const sizeKb = (new Blob([code]).size / 1024).toFixed(2);
+            document.getElementById('codeLineCount').innerText = lines;
+            document.getElementById('codeSize').innerText = `${sizeKb} KB`;
+        }
+
+        function generatePythonScript(type, name, author, target, banner, threads, exportReport, colors) {
+            return `#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+=============================================================================
+ Tool Name   : ${name}
+ Author      : ${author}
+ Platform    : Kali Linux (2026.x compatible)
+ Purpose     : Ethical Security Auditing & Diagnostics
+ Generated By: Kali Linux ToolForge Studio
+=============================================================================
+"""
+
+import sys
+import os
+import time
+import socket
+import argparse
+import datetime
+${exportReport ? 'import json\n' : ''}${threads ? 'from concurrent.futures import ThreadPoolExecutor\n' : ''}
+${colors ? `# Kali Linux Color Palette (ANSI Escape Codes)
+BLUE    = '\\033[94m'
+CYAN    = '\\033[96m'
+GREEN   = '\\033[92m'
+YELLOW  = '\\033[93m'
+RED     = '\\033[91m'
+BOLD    = '\\033[1m'
+RESET   = '\\033[0m'
+` : `
+BLUE = CYAN = GREEN = YELLOW = RED = BOLD = RESET = ""
+`}
+${banner ? `
+def print_banner():
+    dragon = f"""{CYAN}{BOLD}
+    ===================================================================
+      _  __     _ _   _____           _ ______                 
+     | |/ /    | (_) |_   _|         | |  ____|                
+     | ' / __ _| |_    | | ___   ___ | | |__ ___  _ __ __ _  ___ 
+     |  < / _\` | | |   | |/ _ \\ / _ \\| |  __/ _ \\| '__/ _\` |/ _ \\
+     | . \\ (_| | | |   | | (_) | (_) | | | | (_) | | | (_| |  __/
+     |_|\\_\\__,_|_|_|   \\_/\\___/ \\___/|_|_|  \\___/|_|  \\__, |\\___|
+                                                       __/ |     
+     >> Tool    : ${name}                                |___/      
+     >> Author  : ${author}
+     >> Target  : ${target}
+    ==================================================================={RESET}"""
+    print(dragon)
+` : ''}
+
+class ToolEngine:
+    def __init__(self, target, timeout=1.5, workers=${threads ? '25' : '1'}):
+        self.target = target
+        self.timeout = timeout
+        self.workers = workers
+        self.results = []
+        self.start_time = datetime.datetime.now()
+
+    def scan_target(self, port):
+        """Scans a single port for service presence and banners."""
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.settimeout(self.timeout)
+                result = s.connect_ex((self.target, port))
+                if result == 0:
+                    service = "Unknown"
+                    try:
+                        service = socket.getservbyport(port, "tcp")
+                    except Exception:
+                        pass
+                    item = {"port": port, "service": service, "status": "OPEN"}
+                    print(f" {GREEN}[+] Port {port:<5} | Service: {service:<15} [OPEN]{RESET}")
+                    return item
+        except KeyboardInterrupt:
+            sys.exit(0)
+        except Exception:
+            pass
+        return None
+
+    def run(self, ports_range):
+        print(f"\\n{YELLOW}[*] Initializing scan against target: {self.target}{RESET}")
+        print(f"{YELLOW}[*] Start Time: {self.start_time.strftime('%Y-%m-%d %H:%M:%S')}{RESET}\\n")
+        
+        ${threads ? `
+        with ThreadPoolExecutor(max_workers=self.workers) as executor:
+            scans = executor.map(self.scan_target, ports_range)
+            for res in scans:
+                if res:
+                    self.results.append(res)
+        ` : `
+        for p in ports_range:
+            res = self.scan_target(p)
+            if res:
+                self.results.append(res)
+        `}
+
+        duration = datetime.datetime.now() - self.start_time
+        print(f"\\n{CYAN}[✓] Completed in {duration.total_seconds():.2f}s. Found {len(self.results)} open ports.{RESET}")
+        
+        ${exportReport ? `
+        self.save_report()
+        ` : ''}
+
+    ${exportReport ? `
+    def save_report(self):
+        report_data = {
+            "tool": "${name}",
+            "target": self.target,
+            "scan_timestamp": str(self.start_time),
+            "open_services": self.results
+        }
+        filename = f"${name}_{self.target.replace('.', '_')}_report.json"
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(report_data, f, indent=4)
+        print(f"{GREEN}[✓] Report exported successfully to: {filename}{RESET}")
+    ` : ''}
+
+def main():
+    ${banner ? 'print_banner()' : ''}
+    parser = argparse.ArgumentParser(description="${name} - Kali Linux Diagnostic Utility")
+    parser.add_argument("-t", "--target", default="${target}", help="Target IP or hostname")
+    parser.add_argument("-p", "--ports", default="21,22,25,53,80,110,139,443,445,3306,3389,8080", help="Comma-separated list of ports")
+    ${threads ? 'parser.add_argument("-w", "--workers", type=int, default=30, help="Number of concurrent worker threads")' : ''}
+    
+    args = parser.parse_args()
+
+    # Parse ports
+    try:
+        ports = [int(p.strip()) for p in args.ports.split(",") if p.strip()]
+    except ValueError:
+        print(f"{RED}[!] Error: Invalid port syntax. Expected numbers separated by commas.{RESET}")
+        sys.exit(1)
+
+    engine = ToolEngine(target=args.target${threads ? ', workers=args.workers' : ''})
+    engine.run(ports)
+
+if __name__ == "__main__":
+    main()
+`;
+        }
+
+        function generateBashScript(type, name, author, target, banner, threads, exportReport, colors) {
+            return `#!/usr/bin/env bash
+# =============================================================================
+# Tool Name   : ${name}.sh
+# Author      : ${author}
+# Target      : ${target}
+# Environment : Kali Linux (Debian-based)
+# Generated   : Kali Linux ToolForge
+# =============================================================================
+
+set -e
+
+${colors ? `# Color Definitions for Kali Terminal
+C_BLUE="\\e[34m"
+C_CYAN="\\e[36m"
+C_GREEN="\\e[32m"
+C_YELLOW="\\e[33m"
+C_RED="\\e[31m"
+C_RESET="\\e[0m"
+` : `
+C_BLUE=""
+C_CYAN=""
+C_GREEN=""
+C_YELLOW=""
+C_RED=""
+C_RESET=""
+`}
+
+TARGET="${target}"
+OUTPUT_FILE="${name}_results.txt"
+
+${banner ? `
+print_banner() {
+    echo -e "\${C_CYAN}"
+    echo "  ================================================================"
+    echo "    _  __     _ _   _____            _ "
+    echo "   | |/ /    | (_) |_   _|          | |"
+    echo "   | ' / __ _| |_    | | ___   ___  | |"
+    echo "   |  < / _\` | | |   | |/ _ \\ / _ \\ | |"
+    echo "   | . \\ (_| | | |   | | (_) | (_) || |"
+    echo "   |_|\\_\\__,_|_|_|   \\_/\\___/ \\___/ |_|"
+    echo "   >> Kali Bash Security Suite: ${name}"
+    echo "   >> Developed for: ${author}"
+    echo "  ================================================================"
+    echo -e "\${C_RESET}"
+}
+` : ''}
+
+check_dependencies() {
+    echo -e "\${C_YELLOW}[*] Verifying system utilities in Kali Linux...\${C_RESET}"
+    for cmd in ping nc curl dig; do
+        if ! command -v "$cmd" &> /dev/null; then
+            echo -e "\${C_RED}[!] Notice: '\$cmd' is not installed. You can install it using: sudo apt install \$cmd\${C_RESET}"
+        fi
+    done
+}
+
+run_diagnostics() {
+    echo -e "\${C_GREEN}[+] Beginning scan on: \$TARGET\${C_RESET}"
+    echo "==================== [ Kali Scan Report: \$TARGET ] ====================" > "\$OUTPUT_FILE"
+    echo "Date: \$(date)" >> "\$OUTPUT_FILE"
+    
+    # 1. ICMP Ping check
+    echo -e "\${C_CYAN}[1/3] Testing Host Reachability...\${C_RESET}"
+    if ping -c 2 -W 2 "\$TARGET" &> /dev/null; then
+        echo -e "\${C_GREEN}[✓] Host is UP and answering ping requests.\${C_RESET}"
+        echo "[+] Host: \$TARGET is UP" >> "\$OUTPUT_FILE"
+    else
+        echo -e "\${C_YELLOW}[!] Warning: Host did not respond to ICMP (Firewall may be filtering ping).\${C_RESET}"
+    fi
+
+    # 2. Common Ports Check using Netcat
+    echo -e "\\n\${C_CYAN}[2/3] Checking standard ports (80, 443, 22, 21, 53)...\${C_RESET}"
+    PORTS=(80 443 22 21 53 8080)
+    for p in "\${PORTS[@]}"; do
+        if nc -z -v -w 1 "\$TARGET" "\$p" &> /dev/null; then
+            echo -e "\${C_GREEN}[OPEN] Port \$p is listening\${C_RESET}"
+            echo "[+] Port \$p: OPEN" >> "\$OUTPUT_FILE"
+        fi
+    done
+
+    # 3. DNS Lookup
+    echo -e "\\n\${C_CYAN}[3/3] Checking DNS records...\${C_RESET}"
+    dig +short "\$TARGET" A | while read -r line; do
+        echo -e " \${C_BLUE}--> DNS A Record: \$line\${C_RESET}"
+        echo "DNS A Record: \$line" >> "\$OUTPUT_FILE"
+    done
+
+    echo -e "\\n\${C_GREEN}[✓] Execution completed successfully!\${C_RESET}"
+    ${exportReport ? `echo -e "\${C_YELLOW}[*] Results saved to: \$OUTPUT_FILE\${C_RESET}"` : ''}
+}
+
+${banner ? 'print_banner\n' : ''}check_dependencies
+run_diagnostics
+`;
+        }
+
+        function updateToolForm() {
+            const template = document.getElementById('toolTemplate').value;
+            const nameInput = document.getElementById('toolName');
+
+            if (template === 'port_scanner') nameInput.value = 'kali-portscan';
+            else if (template === 'header_auditor') nameInput.value = 'kali-headeraudit';
+            else if (template === 'subdomain_finder') nameInput.value = 'kali-dnsrecon';
+            else if (template === 'ping_sweeper') nameInput.value = 'kali-sweeper';
+            else if (template === 'hash_verifier') nameInput.value = 'kali-hashcalc';
+            else if (template === 'system_hardening') nameInput.value = 'kali-audit';
+            else nameInput.value = 'kali-toolkit';
+
+            generateCustomTool();
+        }
+
+        function copyGeneratedCode() {
+            const code = document.getElementById('generatedCodeArea').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.getElementById('copyBtnText');
+                const orig = btn.innerText;
+                btn.innerText = "تم النسخ بنجاح! ✓";
+                setTimeout(() => btn.innerText = orig, 2000);
+            });
+        }
+
+        function downloadGeneratedScript() {
+            const code = document.getElementById('generatedCodeArea').innerText;
+            const filename = document.getElementById('preview-filename').innerText;
+            const blob = new Blob([code.replace(/\r\n/g, '\n')], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // =========================================================================
+        // KALI CATALOG LOGIC: Filtering & Cards
+        // =========================================================================
+        let currentCategory = "all";
+
+        function renderCategoryPills() {
+            const container = document.getElementById('categoryFilterContainer');
+            container.innerHTML = kaliCategories.map(cat => `
+                <button onclick="filterCategory('${cat.id}')" id="cat-btn-${cat.id}" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap border ${cat.id === currentCategory ? 'bg-kali-blue text-black border-kali-blue shadow-md shadow-kali-blue/30' : 'bg-kali-surface text-gray-300 border-kali-border hover:border-kali-cyan/40'}">
+                    ${cat.name}
+                </button>
+            `).join('');
+        }
+
+        function filterCategory(catId) {
+            currentCategory = catId;
+            renderCategoryPills();
+            renderToolsGrid();
+        }
+
+        function filterToolsCatalog() {
+            renderToolsGrid();
+        }
+
+        function renderToolsGrid() {
+            const query = (document.getElementById('toolSearchInput').value || '').toLowerCase().trim();
+            const grid = document.getElementById('toolsGrid');
+
+            const filtered = kaliTools.filter(tool => {
+                const matchCategory = (currentCategory === "all") || (tool.category === currentCategory);
+                const matchSearch = tool.name.toLowerCase().includes(query) ||
+                    tool.desc.toLowerCase().includes(query) ||
+                    tool.badge.toLowerCase().includes(query);
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-kali-card rounded-2xl border border-kali-border text-gray-400">
+                        <i class="fa-solid fa-triangle-exclamation text-3xl text-kali-yellow mb-3"></i>
+                        <p class="font-bold">لم يتم العثور على أداة مطابقة لمعايير البحث</p>
+                        <p class="text-xs text-gray-500 mt-1">جرب كلمات أخرى مثل Nmap أو Wireshark أو Burp</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(t => `
+                <div class="bg-kali-card rounded-2xl p-6 border border-kali-border neon-border-hover transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-kali-blue/15 text-kali-cyan font-mono border border-kali-blue/30 font-bold">${t.badge}</span>
+                            <span class="text-gray-500 text-xs font-mono">Kali Linux</span>
+                        </div>
+                        <h3 class="text-xl font-black text-white group-hover:text-kali-cyan transition font-mono">${t.name}</h3>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">${t.desc}</p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-kali-border space-y-3 font-mono text-xs">
+                        <div class="p-2.5 bg-kali-terminal rounded-lg border border-kali-border/70 text-kali-green overflow-x-auto select-all" dir="ltr">
+                            <code>${t.commandExample}</code>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="openToolDetailModal('${t.id}')" class="flex-1 py-2 rounded-lg bg-kali-surface hover:bg-kali-cardHover border border-kali-border text-gray-200 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-circle-info text-kali-cyan"></i>
+                                <span>التفاصيل والأعلام</span>
+                            </button>
+                            <button onclick="copyToolCommand('${t.commandExample}')" class="p-2 rounded-lg bg-kali-surface hover:bg-kali-cardHover border border-kali-border text-gray-300 hover:text-white transition" title="نسخ الأمر">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyToolCommand(cmd) {
+            navigator.clipboard.writeText(cmd);
+            alert("تم نسخ الأمر إلى الحافظة بنجاح:\n" + cmd);
+        }
+
+        function openToolDetailModal(toolId) {
+            const tool = kaliTools.find(t => t.id === toolId);
+            if (!tool) return;
+
+            const modal = document.getElementById('toolDetailModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-kali-blue/20 border border-kali-blue flex items-center justify-center text-kali-cyan text-lg">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-black text-white font-mono">${tool.name}</h3>
+                            <span class="text-xs text-kali-cyan font-mono">${tool.badge}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-300 leading-relaxed">${tool.desc}</p>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-mono text-gray-400">أمر التثبيت في كالي لينكس (APT):</label>
+                        <div class="p-3 bg-kali-terminal rounded-xl border border-kali-border text-xs font-mono text-kali-green flex items-center justify-between" dir="ltr">
+                            <code>${tool.install}</code>
+                            <button onclick="navigator.clipboard.writeText('${tool.install}')" class="text-gray-400 hover:text-white"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-mono text-gray-400">أهم المعلمات والأعلام (Common Flags):</label>
+                        <div class="space-y-1.5 font-mono text-xs">
+                            ${tool.flags.map(f => `
+                                <div class="flex items-center justify-between p-2 rounded bg-kali-surface border border-kali-border/60">
+                                    <span class="text-kali-cyan font-bold" dir="ltr">${f.flag}</span>
+                                    <span class="text-gray-300">${f.mean}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeToolModal() {
+            document.getElementById('toolDetailModal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // KALI TERMINAL SIMULATOR LOGIC
+        // =========================================================================
+        function handleTerminalCommand(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('terminalInput');
+                const rawCmd = input.value.trim();
+                if (!rawCmd) return;
+
+                const history = document.getElementById('terminalHistory');
+
+                // Add command entry
+                const userLine = document.createElement('div');
+                userLine.innerHTML = `<span class="text-kali-dragon font-bold">┌──(kali㉿kali)-[~]\n└─$</span> <span class="text-white">${rawCmd}</span>`;
+                history.appendChild(userLine);
+
+                // Process command
+                const res = executeSimulatedCommand(rawCmd);
+                if (res) {
+                    const outputLine = document.createElement('div');
+                    outputLine.innerHTML = res;
+                    history.appendChild(outputLine);
+                }
+
+                input.value = '';
+                const screen = document.getElementById('terminalScreen');
+                screen.scrollTop = screen.scrollHeight;
+            }
+        }
+
+        function clearTerminal() {
+            document.getElementById('terminalHistory').innerHTML = '';
+        }
+
+        function executeSimulatedCommand(cmd) {
+            const parts = cmd.split(' ');
+            const main = parts[0].toLowerCase();
+
+            switch (main) {
+                case 'help':
+                    return `
+<div class="text-gray-300 space-y-1">
+  <span class="text-kali-cyan font-bold">Available Commands:</span>
+  <div>- <span class="text-kali-green font-bold">tools</span>      : List all installed Kali Linux tools</div>
+  <div>- <span class="text-kali-green font-bold">nmap</span>       : Run simulated Nmap quick scan</div>
+  <div>- <span class="text-kali-green font-bold">neofetch</span>   : Show Kali Linux OS specifications</div>
+  <div>- <span class="text-kali-green font-bold">uname -a</span>   : Kernel and system architecture</div>
+  <div>- <span class="text-kali-green font-bold">creator</span>    : Switch to Tool Creator Studio</div>
+  <div>- <span class="text-kali-green font-bold">date</span>       : Print system current date & time</div>
+  <div>- <span class="text-kali-green font-bold">clear</span>      : Clear the terminal display</div>
+</div>`;
+
+                case 'tools':
+                    return `<div class="text-kali-cyan font-mono">${kaliTools.map(t => `• ${t.name} (${t.category})`).join('<br>')}</div>`;
+
+                case 'neofetch':
+                    return `
+<pre class="text-kali-cyan font-mono leading-tight">
+       _,met$$$$$gg.          kali@kali
+    ,g$$$$$$$$$$$$$$$P.       ---------
+  ,g$$P"     """Y$$.".        OS: Kali GNU/Linux Rolling x86_64
+ ,$$P'              \`$$$.     Host: KALI-CYBER-WORKSPACE 2026
+',$$P       ,ggs.     \`$$b:   Kernel: 6.8.11-kali1-amd64
+\`d$$'     ,$P"'   .    $$$    Uptime: 4 days, 12 hours
+ $$P      d$'     ,    $$P    Shell: zsh 5.9
+ $$:      $$.   -    ,d$$'    Theme: Kali-Dark-Pro [Cyan/Blue]
+ $$;      Y$b._   _,d$P'      CPU: AMD Ryzen 9 / Intel Core i9
+ Y$$.    \`."Y$$$$P"'          Memory: 4096MB / 32768MB
+  \`$$b      "-.__
+    \`Y$$
+</pre>`;
+
+                case 'uname':
+                    return `<div class="text-gray-300">Linux kali 6.8.11-kali1-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.8.11-1kali1 (2026-05) x86_64 GNU/Linux</div>`;
+
+                case 'date':
+                    return `<div class="text-gray-300">${new Date().toUTCString()}</div>`;
+
+                case 'clear':
+                    setTimeout(clearTerminal, 50);
+                    return '';
+
+                case 'creator':
+                    switchTab('creator');
+                    return `<div class="text-kali-green">[+] Switched to Tool Creator Studio.</div>`;
+
+                case 'nmap':
+                    return `
+<div class="text-gray-300 font-mono">
+Starting Nmap 7.94 ( https://nmap.org ) at ${new Date().toLocaleTimeString()}
+Nmap scan report for target (127.0.0.1)
+Host is up (0.00012s latency).
+Not shown: 996 closed ports
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.6p1 Debian 4
+80/tcp   open  http    nginx 1.24.0
+443/tcp  open  https   nginx 1.24.0
+8080/tcp open  http    Apache Tomcat/10.1
+Nmap done: 1 IP address (1 host up) scanned in 1.45 seconds
+</div>`;
+
+                default:
+                    return `<div class="text-red-400">zsh: command not found: ${cmd}. Type <span class="text-kali-cyan">help</span> for assistance.</div>`;
+            }
+        }
+
+        // =========================================================================
+        // QUICK COMMAND BUILDER LOGIC
+        // =========================================================================
+        let selectedQuickToolId = 'nmap';
+
+        function selectQuickTool(toolId) {
+            selectedQuickToolId = toolId;
+            document.querySelectorAll('.quick-tool-btn').forEach(btn => {
+                btn.classList.remove('border-kali-blue');
+                btn.classList.add('border-kali-border');
+            });
+            event.currentTarget.classList.remove('border-kali-border');
+            event.currentTarget.classList.add('border-kali-blue');
+
+            renderQuickToolControls();
+        }
+
+        function renderQuickToolControls() {
+            const container = document.getElementById('quickToolConfigArea');
+            if (selectedQuickToolId === 'nmap') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-mono text-gray-300 mb-1">الهدف (Target IP or Domain):</label>
+                            <input type="text" id="qNmapTarget" value="192.168.1.1" oninput="updateQuickCmd()" class="w-full bg-kali-card border border-kali-border rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-gray-300 mb-1">سرعة التوقيت (Timing Template):</label>
+                            <select id="qNmapTiming" onchange="updateQuickCmd()" class="w-full bg-kali-card border border-kali-border rounded-lg px-3 py-2 text-xs font-mono text-white">
+                                <option value="-T4" selected>-T4 (سريع ومناسب للشبكات المستقرة)</option>
+                                <option value="-T2">-T2 (هادئ لتجنب الاكتشاف IDS)</option>
+                                <option value="-T5">-T5 (أقصى سرعة ممكنة)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <label class="flex items-center gap-2 text-xs font-mono cursor-pointer"><input type="checkbox" id="qNmapSyn" checked onchange="updateQuickCmd()"> <span>-sS (فحص SYN خفي)</span></label>
+                        <label class="flex items-center gap-2 text-xs font-mono cursor-pointer"><input type="checkbox" id="qNmapVer" checked onchange="updateQuickCmd()"> <span>-sV (تحديد إصدارات الخدمات)</span></label>
+                        <label class="flex items-center gap-2 text-xs font-mono cursor-pointer"><input type="checkbox" id="qNmapOS" checked onchange="updateQuickCmd()"> <span>-O (اكتشاف نظام التشغيل)</span></label>
+                        <label class="flex items-center gap-2 text-xs font-mono cursor-pointer"><input type="checkbox" id="qNmapAllPorts" onchange="updateQuickCmd()"> <span>-p- (فحص كافة الـ 65535 منفذ)</span></label>
+                    </div>
+                `;
+            } else if (selectedQuickToolId === 'nikto') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-mono text-gray-300 mb-1">رابط الموقع Target URL:</label>
+                            <input type="text" id="qNiktoTarget" value="http://example.com" oninput="updateQuickCmd()" class="w-full bg-kali-card border border-kali-border rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-gray-300 mb-1">المنفذ (Port):</label>
+                            <input type="text" id="qNiktoPort" value="80" oninput="updateQuickCmd()" class="w-full bg-kali-card border border-kali-border rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <label class="flex items-center gap-2 text-xs font-mono cursor-pointer"><input type="checkbox" id="qNiktoSSL" onchange="updateQuickCmd()"> <span>-ssl (استخدام تشفير SSL/HTTPS)</span></label>
+                        <label class="flex items-center gap-2 text-xs font-mono cursor-pointer"><input type="checkbox" id="qNiktoTuning" checked onchange="updateQuickCmd()"> <span>-C all (فحص شامل لكافة الفئات)</span></label>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-mono text-gray-300 mb-1">الهدف URL:</label>
+                            <input type="text" id="qGoTarget" value="http://target.local" oninput="updateQuickCmd()" class="w-full bg-kali-card border border-kali-border rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-gray-300 mb-1">قائمة الكلمات (Wordlist):</label>
+                            <input type="text" id="qGoWordlist" value="/usr/share/wordlists/dirb/common.txt" oninput="updateQuickCmd()" class="w-full bg-kali-card border border-kali-border rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        </div>
+                    </div>
+                `;
+            }
+            updateQuickCmd();
+        }
+
+        function updateQuickCmd() {
+            let cmd = "";
+            if (selectedQuickToolId === 'nmap') {
+                const target = document.getElementById('qNmapTarget')?.value || '192.168.1.1';
+                const timing = document.getElementById('qNmapTiming')?.value || '-T4';
+                const syn = document.getElementById('qNmapSyn')?.checked ? '-sS ' : '';
+                const ver = document.getElementById('qNmapVer')?.checked ? '-sV ' : '';
+                const os = document.getElementById('qNmapOS')?.checked ? '-O ' : '';
+                const allP = document.getElementById('qNmapAllPorts')?.checked ? '-p- ' : '';
+                cmd = `nmap ${syn}${ver}${os}${allP}${timing} ${target}`.trim();
+            } else if (selectedQuickToolId === 'nikto') {
+                const target = document.getElementById('qNiktoTarget')?.value || 'http://example.com';
+                const port = document.getElementById('qNiktoPort')?.value || '80';
+                const ssl = document.getElementById('qNiktoSSL')?.checked ? '-ssl ' : '';
+                const tuning = document.getElementById('qNiktoTuning')?.checked ? '-C all ' : '';
+                cmd = `nikto -h ${target} -p ${port} ${ssl}${tuning}`.trim();
+            } else {
+                const target = document.getElementById('qGoTarget')?.value || 'http://target.local';
+                const wordlist = document.getElementById('qGoWordlist')?.value || '/usr/share/wordlists/dirb/common.txt';
+                cmd = `gobuster dir -u ${target} -w ${wordlist} -t 30`;
+            }
+
+            document.getElementById('quickGeneratedCmd').innerText = cmd;
+        }
+
+        function copyQuickCommand() {
+            const cmd = document.getElementById('quickGeneratedCmd').innerText;
+            navigator.clipboard.writeText(cmd).then(() => {
+                const text = document.getElementById('quickCopyText');
+                text.innerText = "تم النسخ! ✓";
+                setTimeout(() => text.innerText = "نسخ الأمر", 2000);
+            });
+        }
+
+        // =========================================================================
+        // NAVIGATION & TABS
+        // =========================================================================
+        function switchTab(tabId) {
+            ['creator', 'catalog', 'terminal', 'cmd-builder'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) {
+                    btn.classList.remove('bg-kali-blue', 'text-black', 'shadow-md', 'shadow-kali-blue/30');
+                    btn.classList.add('text-gray-300');
+                }
+            });
+
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-300');
+                activeBtn.classList.add('bg-kali-blue', 'text-black', 'shadow-md', 'shadow-kali-blue/30');
+            }
+
+            if (tabId === 'terminal') {
+                setTimeout(() => document.getElementById('terminalInput').focus(), 100);
+            }
+        }
+
+        // Language toggle
+        let currentLang = "ar";
+        function toggleLang() {
+            currentLang = currentLang === "ar" ? "en" : "ar";
+            document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+            document.documentElement.lang = currentLang;
+            document.getElementById('langLabel').innerText = currentLang === "ar" ? "English" : "العربية";
+        }
+
+        // =========================================================================
+        // AUTHENTICATION & LOGIN LOGIC
+        // =========================================================================
+        const AUTH_STORAGE_KEY = 'kali_toolforge_auth';
+
+        function checkAuthStatus() {
+            const authData = localStorage.getItem(AUTH_STORAGE_KEY) || sessionStorage.getItem(AUTH_STORAGE_KEY);
+            const authScreen = document.getElementById('authScreen');
+            const navUsername = document.getElementById('navUsername');
+
+            if (authData) {
+                try {
+                    const user = JSON.parse(authData);
+                    if (user && user.isLoggedIn) {
+                        authScreen.classList.add('hidden');
+                        if (navUsername) navUsername.innerText = user.username || 'kali';
+                        return true;
+                    }
+                } catch (e) { }
+            }
+
+            // Not logged in: show auth overlay
+            authScreen.classList.remove('hidden');
+            setTimeout(() => {
+                const userField = document.getElementById('loginUsername');
+                if (userField) userField.focus();
+            }, 100);
+            return false;
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const remember = document.getElementById('rememberMe').checked;
+            const alertBox = document.getElementById('authAlert');
+            const alertMsg = document.getElementById('authAlertMsg');
+
+            // Validation: accepts standard kali/kali or any username with password >= 3 chars
+            if (!username || !password) {
+                showAuthAlert('يرجى إدخال اسم المستخدم وكلمة المرور', 'error');
+                return;
+            }
+
+            if (password.length < 3) {
+                showAuthAlert('كلمة المرور يجب أن لا تقل عن 3 خانات', 'error');
+                return;
+            }
+
+            // Success: save user session
+            const userData = {
+                username: username,
+                loginTime: new Date().toISOString(),
+                isLoggedIn: true
+            };
+
+            if (remember) {
+                localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userData));
+            } else {
+                sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userData));
+            }
+
+            showAuthAlert(`تم التحقق بنجاح! مرحباً بك يا ${username}...`, 'success');
+
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جارٍ تهيئة نظام كالي...</span>`;
+
+            setTimeout(() => {
+                document.getElementById('authScreen').classList.add('hidden');
+                document.getElementById('navUsername').innerText = username;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket text-base"></i> <span>دخول المنصة (Authenticate)</span>`;
+                alertBox.classList.add('hidden');
+            }, 600);
+        }
+
+        function showAuthAlert(msg, type) {
+            const alertBox = document.getElementById('authAlert');
+            const alertMsg = document.getElementById('authAlertMsg');
+            const alertIcon = document.getElementById('authAlertIcon');
+
+            alertBox.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/40', 'text-red-400', 'bg-green-500/10', 'border-green-500/40', 'text-green-400');
+
+            if (type === 'success') {
+                alertBox.classList.add('bg-green-500/10', 'border-green-500/40', 'text-green-400');
+                alertIcon.className = 'fa-solid fa-circle-check text-green-400';
+            } else {
+                alertBox.classList.add('bg-red-500/10', 'border-red-500/40', 'text-red-400');
+                alertIcon.className = 'fa-solid fa-circle-exclamation text-red-400';
+            }
+
+            alertMsg.innerText = msg;
+        }
+
+        function togglePasswordVisibility() {
+            const pwdInput = document.getElementById('loginPassword');
+            const icon = document.getElementById('togglePwdIcon');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                icon.className = 'fa-regular fa-eye-slash';
+            } else {
+                pwdInput.type = 'password';
+                icon.className = 'fa-regular fa-eye';
+            }
+        }
+
+        function fillDemoCredentials() {
+            document.getElementById('loginUsername').value = 'kali';
+            document.getElementById('loginPassword').value = 'kali';
+            const alertBox = document.getElementById('authAlert');
+            alertBox.classList.add('hidden');
+        }
+
+        function handleLogout() {
+            if (confirm('هل أنت متأكد من رغبتك في تسجيل الخروج من نظام كالي؟')) {
+                localStorage.removeItem(AUTH_STORAGE_KEY);
+                sessionStorage.removeItem(AUTH_STORAGE_KEY);
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('authAlert').classList.add('hidden');
+                document.getElementById('authScreen').classList.remove('hidden');
+            }
+        }
+
+        // =========================================================================
+        // INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            checkAuthStatus();
+            generateCustomTool();
+            renderCategoryPills();
+            renderToolsGrid();
+            renderQuickToolControls();
+        });
+    </script>
+</body>
+
+</html>

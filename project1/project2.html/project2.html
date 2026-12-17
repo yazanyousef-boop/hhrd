@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Counter</title>
+    <link rel="stylesheet" href="project2.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- الزر الأخضر مع نص Click me! -->
+        <button id="clickBtn" class="click-btn">Click me!</button>
+
+        <!-- النص الذي يعرض العداد مثل الصورة: Click counter = 0 -->
+        <p class="counter-text">Click counter = <span id="count">0</span></p>
+    </div>
+
+    <script>
+        // تعريف متغير العداد
+        let counter = 0;
+
+        // جلب العناصر من الصفحة
+        const clickButton = document.getElementById("clickBtn");
+        const countDisplay = document.getElementById("count");
+
+        // إضافة حدث النقر على الزر
+        clickButton.addEventListener("click", function () {
+            counter++; // زيادة العداد بمقدار 1
+            countDisplay.textContent = counter; // تحديث الرقم المعروض على الشاشة
+
+            // طباعة في الـ Console تماماً مثل الفيديو في الصورة
+            console.log("Button has been clicked");
+            console.log("1 was added");
+            console.log("counter current value = " + counter);
+        });
+    </script>
+</body>
+
+</html>
