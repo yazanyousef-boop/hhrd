@@ -1,25 +1,32 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NovaCore — Privacy Policy &amp; Terms</title>
   <meta name="description" content="NovaCore Privacy Policy and Terms &amp; Conditions.">
+
   <script>
     (function () {
       var p = new URLSearchParams(window.location.search);
       var t = p.get('theme') || localStorage.getItem('novacore_theme_v2') || 'dark';
       var l = p.get('lang') || localStorage.getItem('novacore_lang') || 'en';
+
       if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
       if (l === 'ar') {
         document.documentElement.lang = 'ar';
         document.documentElement.dir = 'rtl';
       }
     })();
   </script>
+
   <link rel="stylesheet" href="project3.css">
 </head>
+
 <body>
+
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <div class="bg-ambient" aria-hidden="true">
@@ -31,53 +38,70 @@
   <!-- Shared Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="project3.html" class="brand-logo">
+
+      <a href="index.html" class="brand-logo">
         <span class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
         </span>
-        <span class="brand-text"><span data-i18n="brandName">NovaCore</span></span>
+
+        <span class="brand-text">
+          <span data-i18n="brandName">NovaCore</span>
+        </span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="project3.html" class="nav-link" data-i18n="navHome">Home</a></li>
-          <li><a href="project3.html#services" class="nav-link" data-i18n="navServices">Services</a></li>
-          <li><a href="project3.html#projects" class="nav-link" data-i18n="navProjects">Projects</a></li>
+          <li><a href="index.html" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="index.html#services" class="nav-link" data-i18n="navServices">Services</a></li>
+          <li><a href="index.html#projects" class="nav-link" data-i18n="navProjects">Projects</a></li>
           <li><a href="store.html" class="nav-link" data-i18n="navStore">E-Store</a></li>
-          <li><a href="project3.html#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
+          <li><a href="index.html#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
           <li><a href="legal.html" class="nav-link active" data-i18n="navLegal">Legal</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
+
         <button type="button" class="lang-toggle" data-lang-toggle aria-label="Toggle Language">
           <span class="lang-option is-active" data-lang-option="en">EN</span>
           <span class="lang-option" data-lang-option="ar">AR</span>
         </button>
 
-        <button type="button" class="icon-pill-btn sound-btn" data-sound-toggle aria-label="Toggle Sound Effects" title="Sound Effects">
-          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <button type="button" class="icon-pill-btn sound-btn" data-sound-toggle aria-label="Toggle Sound Effects"
+          title="Sound Effects">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
         </button>
 
         <button type="button" class="icon-pill-btn theme-btn" data-theme-toggle aria-label="Toggle Theme">
-          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
 
         <button type="button" class="icon-pill-btn cart-trigger-btn" data-open-cart aria-label="Open Cart">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
           <span class="cart-badge" data-count="0"></span>
@@ -90,27 +114,33 @@
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
+
       </div>
     </div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav-drawer" id="mobileNavDrawer">
-    <a href="project3.html" class="nav-link" data-i18n="navHome">Home</a>
-    <a href="project3.html#services" class="nav-link" data-i18n="navServices">Services</a>
-    <a href="project3.html#projects" class="nav-link" data-i18n="navProjects">Projects</a>
+    <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
+    <a href="index.html#services" class="nav-link" data-i18n="navServices">Services</a>
+    <a href="index.html#projects" class="nav-link" data-i18n="navProjects">Projects</a>
     <a href="store.html" class="nav-link" data-i18n="navStore">E-Store</a>
-    <a href="project3.html#contact" class="nav-link" data-i18n="navContact">Contact</a>
+    <a href="index.html#contact" class="nav-link" data-i18n="navContact">Contact</a>
     <a href="legal.html" class="nav-link active" data-i18n="navLegal">Legal</a>
   </div>
 
-  <!-- Legal Main Content: ONLY Privacy Policy & Terms and Conditions -->
+  <!-- Legal Main Content -->
   <main>
     <section class="legal-page-section">
       <div class="container legal-container">
+
         <div class="section-header" style="margin-bottom:32px;">
           <div class="section-pill" data-i18n="legalPill">Legal Center</div>
-          <h1 class="section-title" data-i18n="legalHeading">Privacy Policy &amp; Terms</h1>
+
+          <h1 class="section-title" data-i18n="legalHeading">
+            Privacy Policy &amp; Terms
+          </h1>
+
           <p class="section-desc" data-i18n="legalSubheading">
             Transparency and clear commitments for every client and visitor using NovaCore platforms.
           </p>
@@ -118,6 +148,7 @@
 
         <div class="legal-tabs-wrapper">
           <div class="legal-tabs" id="legalTabs" role="tablist">
+
             <button type="button" class="legal-tab-btn active" data-legal-tab="privacy" role="tab" aria-selected="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -135,85 +166,110 @@
               </svg>
               <span data-i18n="tabTerms">Terms &amp; Conditions</span>
             </button>
+
           </div>
         </div>
 
         <div class="legal-actions-bar">
-          <button type="button" class="btn btn-secondary btn-sm" id="legalCopyBtn" data-i18n="legalCopyBtn">Copy Summary</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="legalPrintBtn" data-i18n="legalPrintBtn">Print Document</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="legalCopyBtn" data-i18n="legalCopyBtn">
+            Copy Summary
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="legalPrintBtn" data-i18n="legalPrintBtn">
+            Print Document
+          </button>
         </div>
 
         <!-- Privacy Policy Panel -->
-        <article class="legal-panel active" data-legal-panel="privacy" role="tabpanel">
+        <article class="legal-panel active" id="privacy" data-legal-panel="privacy" role="tabpanel">
+
           <div class="legal-doc-header">
             <h1 data-i18n="privacyTitle">Privacy Policy</h1>
-            <span class="legal-updated-pill" data-i18n="privacyUpdated">Last Updated: December 2026</span>
+            <span class="legal-updated-pill" data-i18n="privacyUpdated">
+              Last Updated: December 2026
+            </span>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="priv1Title">1. Information We Collect</h2>
             <p data-i18n="priv1Body">
-              NovaCore respects your privacy. We collect only the information you voluntarily provide through our contact forms (such as your name, email address, and project inquiry details) as well as essential browser preferences stored locally on your device.
+              NovaCore respects your privacy. We collect only the information you voluntarily provide through our
+              contact forms (such as your name, email address, and project inquiry details) as well as essential browser
+              preferences stored locally on your device.
             </p>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="priv2Title">2. Local Storage &amp; Preferences</h2>
             <p data-i18n="priv2Body">
-              We use browser LocalStorage strictly to remember your selected language (English/Arabic), theme mode (Light/Dark), and E-Store shopping cart items. No intrusive tracking cookies or third-party ad profiles are stored.
+              We use browser LocalStorage strictly to remember your selected language (English/Arabic), theme mode
+              (Light/Dark), and E-Store shopping cart items. No intrusive tracking cookies or third-party ad profiles
+              are stored.
             </p>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="priv3Title">3. Third-Party API Services</h2>
             <p data-i18n="priv3Body">
-              Our E-Store demonstration project connects directly to FakeStoreAPI to display sample catalog items and categories. Standard network requests are made solely to retrieve product data.
+              Our E-Store demonstration project connects directly to FakeStoreAPI to display sample catalog items and
+              categories. Standard network requests are made solely to retrieve product data.
             </p>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="priv4Title">4. Data Security &amp; Your Rights</h2>
             <p data-i18n="priv4Body">
-              We apply strict technical safeguards to protect submitted inquiries. You may request access to, correction of, or deletion of your personal contact details at any time by contacting privacy@novacore.dev.
+              We apply strict technical safeguards to protect submitted inquiries. You may request access to, correction
+              of, or deletion of your personal contact details at any time by contacting privacy@novacore.dev.
             </p>
           </div>
+
         </article>
 
         <!-- Terms & Conditions Panel -->
-        <article class="legal-panel" data-legal-panel="terms" role="tabpanel">
+        <article class="legal-panel" id="terms" data-legal-panel="terms" role="tabpanel">
+
           <div class="legal-doc-header">
             <h1 data-i18n="termsTitle">Terms &amp; Conditions</h1>
-            <span class="legal-updated-pill" data-i18n="termsUpdated">Effective Date: December 2026</span>
+            <span class="legal-updated-pill" data-i18n="termsUpdated">
+              Effective Date: December 2026
+            </span>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="term1Title">1. Acceptance of Terms</h2>
             <p data-i18n="term1Body">
-              By accessing and using the NovaCore website and its interactive demonstration projects, you agree to comply with these Terms &amp; Conditions and all applicable laws.
+              By accessing and using the NovaCore website and its interactive demonstration projects, you agree to
+              comply with these Terms &amp; Conditions and all applicable laws.
             </p>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="term2Title">2. Intellectual Property</h2>
             <p data-i18n="term2Body">
-              All custom software designs, brand assets, source architecture, UI animations, and original content displayed on this platform remain the intellectual property of NovaCore Solutions unless otherwise stated.
+              All custom software designs, brand assets, source architecture, UI animations, and original content
+              displayed on this platform remain the intellectual property of NovaCore Solutions unless otherwise stated.
             </p>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="term3Title">3. E-Store Demonstration Notice</h2>
             <p data-i18n="term3Body">
-              Products, prices, and checkout flows inside the E-Store project are powered by FakeStoreAPI for software demonstration purposes only. No real financial transactions or physical shipments occur.
+              Products, prices, and checkout flows inside the E-Store project are powered by FakeStoreAPI for software
+              demonstration purposes only. No real financial transactions or physical shipments occur.
             </p>
           </div>
 
           <div class="legal-clause">
             <h2 data-i18n="term4Title">4. Limitation of Liability &amp; Updates</h2>
             <p data-i18n="term4Body">
-              NovaCore provides website materials "as is" and reserves the right to refine services or update these legal terms periodically. Continued use indicates acceptance of the revised terms.
+              NovaCore provides website materials "as is" and reserves the right to refine services or update these
+              legal terms periodically. Continued use indicates acceptance of the revised terms.
             </p>
           </div>
+
         </article>
+
       </div>
     </section>
   </main>
@@ -221,17 +277,23 @@
   <!-- Shared Footer -->
   <footer class="site-footer">
     <div class="container">
+
       <div class="footer-grid">
+
         <div>
-          <a href="project3.html" class="brand-logo">
+          <a href="index.html" class="brand-logo">
             <span class="brand-mark">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
             </span>
-            <span class="brand-text"><span data-i18n="brandName">NovaCore</span></span>
+
+            <span class="brand-text">
+              <span data-i18n="brandName">NovaCore</span>
+            </span>
           </a>
+
           <p class="footer-desc" data-i18n="footerDesc">
             Engineering smart software solutions, scalable e-commerce systems, and AI-ready digital experiences.
           </p>
@@ -239,74 +301,112 @@
 
         <div>
           <h4 class="footer-heading" data-i18n="footerNavTitle">Navigation</h4>
+
           <ul class="footer-links">
-            <li><a href="project3.html" data-i18n="navHome">Home</a></li>
-            <li><a href="project3.html#services" data-i18n="navServices">Services</a></li>
-            <li><a href="project3.html#projects" data-i18n="navProjects">Projects</a></li>
-            <li><a href="project3.html#contact" data-i18n="navContact">Contact</a></li>
+            <li><a href="index.html" data-i18n="navHome">Home</a></li>
+            <li><a href="index.html#services" data-i18n="navServices">Services</a></li>
+            <li><a href="index.html#projects" data-i18n="navProjects">Projects</a></li>
+            <li><a href="index.html#contact" data-i18n="navContact">Contact</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-heading" data-i18n="footerSolutionsTitle">Projects</h4>
+
           <ul class="footer-links">
             <li><a href="store.html" data-i18n="navStore">E-Store</a></li>
-            <li><a href="project3.html#projects" data-i18n="proj2Title">PulseAI — Analytics Hub</a></li>
-            <li><a href="project3.html#projects" data-i18n="proj3Title">CloudFlow — Smart ERP</a></li>
+            <li><a href="index.html#projects" data-i18n="proj2Title">PulseAI — Analytics Hub</a></li>
+            <li><a href="index.html#projects" data-i18n="proj3Title">CloudFlow — Smart ERP</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-heading" data-i18n="footerLegalTitle">Legal</h4>
+
           <ul class="footer-links">
             <li><a href="legal.html#privacy" data-i18n="footerPrivacy">Privacy Policy</a></li>
             <li><a href="legal.html#terms" data-i18n="footerTerms">Terms &amp; Conditions</a></li>
           </ul>
         </div>
+
       </div>
 
       <div class="footer-bottom">
-        <span data-i18n="footerRights">© 2026 NovaCore Software Solutions. All rights reserved.</span>
+        <span data-i18n="footerRights">
+          © 2026 NovaCore Software Solutions. All rights reserved.
+        </span>
+
         <span>FakeStoreAPI • Light/Dark • EN/AR</span>
       </div>
+
     </div>
   </footer>
 
   <!-- Shared Cart Slide-Over Drawer -->
   <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+
     <aside class="cart-drawer" aria-label="Shopping Cart">
+
       <div class="cart-drawer-header">
-        <h3 style="font-weight:800; font-size:1.15rem;" data-i18n="cartTitle">Shopping Cart</h3>
-        <button type="button" class="modal-close-btn" id="cartCloseBtn" style="position:static;" aria-label="Close Cart">✕</button>
+        <h3 style="font-weight:800; font-size:1.15rem;" data-i18n="cartTitle">
+          Shopping Cart
+        </h3>
+
+        <button type="button" class="modal-close-btn" id="cartCloseBtn" style="position:static;"
+          aria-label="Close Cart">
+          ✕
+        </button>
       </div>
+
       <div class="cart-drawer-body" id="cartDrawerBody"></div>
+
       <div class="cart-drawer-footer" id="cartDrawerFooter">
+
         <div class="coupon-box">
-          <input type="text" class="coupon-input" id="couponInput" data-i18n-placeholder="cartCouponPh" placeholder="Promo code (NOVACORE20)">
-          <button type="button" class="btn btn-secondary btn-sm" id="couponApplyBtn" data-i18n="cartCouponApply">Apply</button>
+          <input type="text" class="coupon-input" id="couponInput" data-i18n-placeholder="cartCouponPh"
+            placeholder="Promo code (NOVACORE20)">
+
+          <button type="button" class="btn btn-secondary btn-sm" id="couponApplyBtn" data-i18n="cartCouponApply">
+            Apply
+          </button>
         </div>
-        <button type="button" class="coupon-hint-chip" id="couponHintChip" data-i18n="cartCouponHint">Click to apply: NOVACORE20 (20% OFF)</button>
+
+        <button type="button" class="coupon-hint-chip" id="couponHintChip" data-i18n="cartCouponHint">
+          Click to apply: NOVACORE20 (20% OFF)
+        </button>
 
         <div class="cart-subtotal-row" style="margin-bottom:8px; font-size:0.95rem; font-weight:700;">
           <span data-i18n="cartSubtotal">Subtotal</span>
           <span id="cartSubtotalVal">$0.00</span>
         </div>
+
         <div class="cart-discount-row" id="cartDiscountRow" style="display:none;">
           <span data-i18n="cartDiscount">Promo Discount</span>
           <span id="cartDiscountVal">-$0.00</span>
         </div>
+
         <div class="cart-subtotal-row">
           <span data-i18n="cartTotal">Total</span>
           <span id="cartTotalVal">$0.00</span>
         </div>
+
         <div style="display:flex; gap:10px;">
-          <button type="button" class="btn btn-emerald" id="cartCheckoutBtn" style="flex:1;" data-i18n="cartCheckout">Checkout Now</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="cartClearBtn" data-i18n="cartClear">Clear Cart</button>
+
+          <button type="button" class="btn btn-emerald" id="cartCheckoutBtn" style="flex:1;" data-i18n="cartCheckout">
+            Checkout Now
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="cartClearBtn" data-i18n="cartClear">
+            Clear Cart
+          </button>
+
         </div>
       </div>
     </aside>
   </div>
 
   <script src="project3.js"></script>
+
 </body>
+
 </html>
