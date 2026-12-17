@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    NovaCore Smart Software Solutions — Legendary Interactive Engine (project3.js)
    Web Audio SFX, Confetti, Fly-to-Cart, Live Simulators, FakeStoreAPI & i18n
@@ -469,7 +470,7 @@
       if (Ctx) audioCtx = new Ctx();
     }
     if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
+      audioCtx.resume().catch(() => { });
     }
     return audioCtx;
   }
@@ -933,17 +934,17 @@
       const steps =
         currentLang === 'ar'
           ? [
-              { pct: 25, text: `[${activeSimMode.toUpperCase()}] [1/4] تهيئة الخوادم السحابية والـ Edge...` },
-              { pct: 55, text: `[${activeSimMode.toUpperCase()}] [2/4] مزامنة البيانات المباشرة...` },
-              { pct: 82, text: `[${activeSimMode.toUpperCase()}] [3/4] تفعيل الذكاء الاصطناعي والصوت التفاعلي...` },
-              { pct: 100, text: `[${activeSimMode.toUpperCase()}] [4/4] تم التشغيل بنجاح خلال 14ms ✓` }
-            ]
+            { pct: 25, text: `[${activeSimMode.toUpperCase()}] [1/4] تهيئة الخوادم السحابية والـ Edge...` },
+            { pct: 55, text: `[${activeSimMode.toUpperCase()}] [2/4] مزامنة البيانات المباشرة...` },
+            { pct: 82, text: `[${activeSimMode.toUpperCase()}] [3/4] تفعيل الذكاء الاصطناعي والصوت التفاعلي...` },
+            { pct: 100, text: `[${activeSimMode.toUpperCase()}] [4/4] تم التشغيل بنجاح خلال 14ms ✓` }
+          ]
           : [
-              { pct: 25, text: `[${activeSimMode.toUpperCase()}] [1/4] Provisioning Edge Cloud Nodes...` },
-              { pct: 55, text: `[${activeSimMode.toUpperCase()}] [2/4] Syncing Live API Data Stream...` },
-              { pct: 82, text: `[${activeSimMode.toUpperCase()}] [3/4] Activating AI Cache & Smart Routing...` },
-              { pct: 100, text: `[${activeSimMode.toUpperCase()}] [4/4] Deployed in 14ms ✓ Optimal!` }
-            ];
+            { pct: 25, text: `[${activeSimMode.toUpperCase()}] [1/4] Provisioning Edge Cloud Nodes...` },
+            { pct: 55, text: `[${activeSimMode.toUpperCase()}] [2/4] Syncing Live API Data Stream...` },
+            { pct: 82, text: `[${activeSimMode.toUpperCase()}] [3/4] Activating AI Cache & Smart Routing...` },
+            { pct: 100, text: `[${activeSimMode.toUpperCase()}] [4/4] Deployed in 14ms ✓ Optimal!` }
+          ];
 
       bar.style.width = '0%';
       steps.forEach((st, idx) => {
@@ -1221,7 +1222,8 @@
 
     function getCommands() {
       return [
-        { label: `🏠 ${t('navHome')}`, tag: 'Page', run: () => (window.location.href = 'project3.html') },
+        // FIX: Main page filename changed from project3.html to index.html
+        { label: `🏠 ${t('navHome')}`, tag: 'Page', run: () => (window.location.href = 'index.html') },
         { label: `🛒 ${t('navStore')}`, tag: 'FakeStoreAPI', run: () => (window.location.href = 'store.html') },
         { label: `🛡️ ${t('footerPrivacy')}`, tag: 'Legal', run: () => (window.location.href = 'legal.html#privacy') },
         { label: `📜 ${t('footerTerms')}`, tag: 'Legal', run: () => (window.location.href = 'legal.html#terms') },
@@ -1765,7 +1767,7 @@
       copyBtn.addEventListener('click', () => {
         const activePanel = document.querySelector('.legal-panel.active');
         if (activePanel && navigator.clipboard) {
-          navigator.clipboard.writeText(activePanel.innerText).catch(() => {});
+          navigator.clipboard.writeText(activePanel.innerText).catch(() => { });
         }
         playSound('success');
         showToast(t('legalCopiedToast'));
@@ -1955,8 +1957,17 @@
     applyLanguage(currentLang);
     updateSoundUI();
     updateCartBadge(false);
+
     initEmberCanvas();
+
+    // NEW: Initialize cursor aura effect.
+    initCursorAura();
+
     initGlobalControls();
+
+    // NEW: Initialize Ctrl+K command palette.
+    initCommandPalette();
+
     initScrollEffects();
     initHeroSimulator();
     initEstimator();
@@ -1964,4 +1975,5 @@
     initStorePage();
     initLegalTabs();
   });
+
 })();
